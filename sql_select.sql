@@ -41,8 +41,8 @@ WHERE address IS NULL OR TRIM(address) = '';
 
 -- 7. Посчитать количество студентов на каждом курсе.
 SELECT
-    SUBSTRING(group_number FROM '([0-9])') AS course,
+    SUBSTRING(group_number FROM '([0-9])-') AS course,
     COUNT(*) AS student_count
 FROM students
-GROUP BY SUBSTRING(group_number FROM '([0-9])')
+GROUP BY SUBSTRING(group_number FROM '([0-9])-')
 ORDER BY course;
